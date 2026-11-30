@@ -53,6 +53,11 @@ app.post('/rsvp', (req, res) => {
   const guest = db.prepare('SELECT * FROM guests WHERE slug = ?').get(slug);
   if (!guest) return res.status(404).send('Guest not found');
 
+  // LOCK: If already submitted (not pending), do not allow editing
+  if (guest.status !== 'pending') {
+    return res.redirect(`/to/${slug}`);
+  }
+
   const status = attendance === 'yes' ? 'attending' : 'declined';
   const attendingPax = attendance === 'yes' ? Math.min(parseInt(pax), guest.max_pax) : 0;
 
@@ -62,7 +67,8 @@ app.post('/rsvp', (req, res) => {
     WHERE slug = ?
   `).run(status, attendingPax, notes, slug);
 
-  res.redirect(`/to/${slug}?success=true#rsvp-section`);
+  // Redirect and scroll directly to the confirmation section
+  res.redirect(`/to/${slug}?success=true#content-section`);
 });
 
 // 3. Admin Dashboard
