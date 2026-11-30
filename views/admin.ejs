@@ -1,71 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <title>Admin - Guest List</title>
+  <title>Admin - Senarai RSVP</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-50 p-6">
-  <div class="max-w-5xl mx-auto">
-    <div class="flex justify-between items-center mb-6">
-      <h1 class="text-2xl font-bold text-gray-800">Wedding Guest Manager</h1>
-      <a href="/admin/export?pw=<%= pw %>" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg text-sm font-medium">Download CSV for Excel</a>
+<body class="bg-[#ffeeee]/40 min-h-screen p-4 sm:p-8 text-stone-800">
+  <div class="max-w-4xl mx-auto space-y-6">
+
+    <!-- Header -->
+    <div>
+      <h1 class="text-2xl font-bold text-stone-900">Senarai RSVP</h1>
+      <p class="text-xs text-stone-500"><%= stats.totalResponses %> respons diterima</p>
     </div>
 
-    <!-- Summary Stats -->
-    <div class="grid grid-cols-4 gap-4 mb-6">
-      <div class="bg-white p-4 rounded-xl border border-gray-200">
-        <p class="text-xs text-gray-500 uppercase font-semibold">Total Invited Pax</p>
-        <p class="text-2xl font-bold text-gray-800 mt-1"><%= stats.totalInvitedPax %></p>
+    <!-- STATS CARDS (Like your screenshot!) -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      
+      <div class="bg-white p-4 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs text-stone-500 font-medium">Jumlah Respons</p>
+          <p class="text-2xl font-bold text-stone-900 mt-1"><%= stats.totalResponses %></p>
+        </div>
+        <div class="w-9 h-9 bg-rose-50 text-rose-500 rounded-xl flex items-center justify-center text-lg">✉️</div>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-gray-200">
-        <p class="text-xs text-green-600 uppercase font-semibold">Confirmed Attending</p>
-        <p class="text-2xl font-bold text-green-600 mt-1"><%= stats.totalConfirmedPax %></p>
+
+      <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs text-emerald-600 font-medium">Hadir</p>
+          <p class="text-2xl font-bold text-emerald-700 mt-1"><%= stats.attendingCount %></p>
+          <p class="text-[10px] text-emerald-500"><%= stats.attendingPax %> pax</p>
+        </div>
+        <div class="w-9 h-9 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center text-lg">👤</div>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-gray-200">
-        <p class="text-xs text-red-600 uppercase font-semibold">Declined Invitations</p>
-        <p class="text-2xl font-bold text-red-600 mt-1"><%= stats.totalDeclined %></p>
+
+      <div class="bg-white p-4 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs text-rose-500 font-medium">Tidak Hadir</p>
+          <p class="text-2xl font-bold text-rose-700 mt-1"><%= stats.declinedCount %></p>
+        </div>
+        <div class="w-9 h-9 bg-rose-50 text-rose-500 rounded-xl flex items-center justify-center text-lg">✕</div>
       </div>
-      <div class="bg-white p-4 rounded-xl border border-gray-200">
-        <p class="text-xs text-yellow-600 uppercase font-semibold">Pending Responses</p>
-        <p class="text-2xl font-bold text-yellow-600 mt-1"><%= stats.totalPending %></p>
+
+      <div class="bg-white p-4 rounded-2xl border border-amber-100 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs text-amber-600 font-medium">Belum Pasti</p>
+          <p class="text-2xl font-bold text-amber-700 mt-1"><%= stats.pendingCount %></p>
+        </div>
+        <div class="w-9 h-9 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-lg">?</div>
       </div>
+
     </div>
 
-    <!-- Guest Table -->
-    <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
-      <table class="w-full text-left border-collapse text-sm">
-        <thead class="bg-gray-100 border-b border-gray-200 text-gray-600 text-xs uppercase">
+    <!-- TETAPAN RSVP (Sister can edit deadline & switch RSVP active) -->
+    <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
+      <h2 class="text-sm font-bold text-stone-800 mb-3 flex items-center gap-2">
+        <span>⚙️</span> Tetapan RSVP
+      </h2>
+      <form action="/admin/settings" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+        <input type="hidden" name="pw" value="<%= pw %>">
+        
+        <div>
+          <label class="block text-xs font-semibold text-stone-600 mb-1">Tarikh Tutup RSVP</label>
+          <input type="date" name="deadline" value="<%= settings.deadline %>" class="w-full border border-stone-200 rounded-xl p-2.5 text-xs bg-stone-50">
+        </div>
+
+        <div class="flex items-center justify-between pb-2">
+          <label class="text-xs font-semibold text-stone-600 flex items-center gap-2">
+            <input type="checkbox" name="rsvp_active" value="1" <%= settings.rsvp_active ? 'checked' : '' %> class="w-4 h-4 text-rose-600 rounded">
+            <span>Benarkan tetamu hantar RSVP</span>
+          </label>
+          <button type="submit" class="bg-stone-800 hover:bg-stone-900 text-white px-4 py-2 rounded-xl text-xs font-medium">Simpan</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- TAMBAH TETAMU BARU (Sister can add guests easily) -->
+    <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
+      <h2 class="text-sm font-bold text-stone-800 mb-3 flex items-center gap-2">
+        <span>➕</span> Tambah Tetamu Baru
+      </h2>
+      <form action="/admin/add-guest" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <input type="hidden" name="pw" value="<%= pw %>">
+        <input type="text" name="name" placeholder="Nama Tetamu (cth: Pak Su & Keluarga)" required class="border border-stone-200 rounded-xl p-2.5 text-xs">
+        <input type="number" name="max_pax" min="1" max="20" value="2" required placeholder="Had Pax" class="border border-stone-200 rounded-xl p-2.5 text-xs">
+        <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold py-2.5">Jana Jemputan</button>
+      </form>
+    </div>
+
+    <!-- GUEST LIST TABLE -->
+    <div class="bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-rose-50/70 border-b border-rose-100 text-stone-600 font-semibold uppercase">
           <tr>
-            <th class="p-3">Guest Name</th>
-            <th class="p-3">Link</th>
+            <th class="p-3">Nama Tetamu</th>
+            <th class="p-3">Link Jemputan</th>
             <th class="p-3">Status</th>
-            <th class="p-3">Confirmed / Max</th>
-            <th class="p-3">Dietary / Notes</th>
+            <th class="p-3">Pax</th>
+            <th class="p-3">Ucapan</th>
+            <th class="p-3 text-right">Tindakan</th>
           </tr>
         </thead>
-        <tbody class="divide-y divide-gray-200">
+        <tbody class="divide-y divide-rose-50">
           <% guests.forEach(g => { %>
-            <tr class="hover:bg-gray-50">
-              <td class="p-3 font-medium text-gray-900"><%= g.name %></td>
-              <td class="p-3 text-blue-600 text-xs">
-                <a href="/to/<%= g.slug %>" target="_blank" class="underline">/to/<%= g.slug %></a>
+            <tr class="hover:bg-rose-50/30">
+              <td class="p-3 font-semibold text-stone-900"><%= g.name %></td>
+              <td class="p-3">
+                <a href="/to/<%= g.slug %>" target="_blank" class="text-rose-600 underline">/to/<%= g.slug %></a>
               </td>
               <td class="p-3">
-                <span class="px-2 py-0.5 rounded-full text-xs font-semibold
-                  <%= g.status === 'attending' ? 'bg-green-100 text-green-700' : '' %>
-                  <%= g.status === 'declined' ? 'bg-red-100 text-red-700' : '' %>
-                  <%= g.status === 'pending' ? 'bg-yellow-100 text-yellow-700' : '' %>">
-                  <%= g.status %>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold
+                  <%= g.status === 'attending' ? 'bg-emerald-100 text-emerald-700' : '' %>
+                  <%= g.status === 'declined' ? 'bg-rose-100 text-rose-700' : '' %>
+                  <%= g.status === 'pending' ? 'bg-amber-100 text-amber-700' : '' %>">
+                  <%= g.status === 'attending' ? 'Hadir' : (g.status === 'declined' ? 'Tidak Hadir' : 'Belum Pasti') %>
                 </span>
               </td>
               <td class="p-3"><%= g.attending_pax %> / <%= g.max_pax %></td>
-              <td class="p-3 text-gray-500 text-xs max-w-xs truncate"><%= g.notes || '-' %></td>
+              <td class="p-3 text-stone-500 max-w-xs truncate"><%= g.notes || '-' %></td>
+              <td class="p-3 text-right">
+                <form action="/admin/delete-guest" method="POST" onsubmit="return confirm('Padam tetamu ini?')">
+                  <input type="hidden" name="pw" value="<%= pw %>">
+                  <input type="hidden" name="id" value="<%= g.id %>">
+                  <button type="submit" class="text-rose-500 hover:text-rose-800 text-[11px]">Padam</button>
+                </form>
+              </td>
             </tr>
           <% }) %>
         </tbody>
       </table>
     </div>
+
   </div>
 </body>
 </html>
