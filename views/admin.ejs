@@ -2,21 +2,30 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8">
-  <title>Admin - Senarai RSVP</title>
+  <title>Admin - Senarai RSVP Lidyana & Azizol</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-[#ffeeee]/40 min-h-screen p-4 sm:p-8 text-stone-800">
   <div class="max-w-4xl mx-auto space-y-6">
 
     <!-- Header -->
-    <div>
-      <h1 class="text-2xl font-bold text-stone-900">Senarai RSVP</h1>
-      <p class="text-xs text-stone-500"><%= stats.totalResponses %> respons diterima</p>
+    <div class="flex justify-between items-center">
+      <div>
+        <h1 class="text-2xl font-bold text-stone-900">Senarai RSVP Lidyana & Azizol</h1>
+        <p class="text-xs text-stone-500"><%= stats.totalResponses %> respons diterima</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="/admin/export" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold shadow-sm transition">
+          Muat Turun Excel
+        </a>
+        <a href="/logout" class="bg-stone-200 hover:bg-stone-300 text-stone-700 px-3.5 py-2 rounded-xl text-xs font-semibold transition">
+          Log Keluar
+        </a>
+      </div>
     </div>
 
-    <!-- STATS CARDS (Like your screenshot!) -->
+    <!-- STATS CARDS -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
-      
       <div class="bg-white p-4 rounded-2xl border border-rose-100 shadow-sm flex items-center justify-between">
         <div>
           <p class="text-xs text-stone-500 font-medium">Jumlah Respons</p>
@@ -49,17 +58,14 @@
         </div>
         <div class="w-9 h-9 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center text-lg">?</div>
       </div>
-
     </div>
 
-    <!-- TETAPAN RSVP (Sister can edit deadline & switch RSVP active) -->
+    <!-- TETAPAN RSVP -->
     <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
       <h2 class="text-sm font-bold text-stone-800 mb-3 flex items-center gap-2">
         <span>⚙️</span> Tetapan RSVP
       </h2>
       <form action="/admin/settings" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
-        <input type="hidden" name="pw" value="<%= pw %>">
-        
         <div>
           <label class="block text-xs font-semibold text-stone-600 mb-1">Tarikh Tutup RSVP</label>
           <input type="date" name="deadline" value="<%= settings.deadline %>" class="w-full border border-stone-200 rounded-xl p-2.5 text-xs bg-stone-50">
@@ -67,7 +73,7 @@
 
         <div class="flex items-center justify-between pb-2">
           <label class="text-xs font-semibold text-stone-600 flex items-center gap-2">
-            <input type="checkbox" name="rsvp_active" value="1" <%= settings.rsvp_active ? 'checked' : '' %> class="w-4 h-4 text-rose-600 rounded">
+            <input type="checkbox" name="rsvp_active" value="1" <%= settings.rsvp_active ? 'checked' : '' %> class="w-4 h-4 text-[#ff8fa0] rounded">
             <span>Benarkan tetamu hantar RSVP</span>
           </label>
           <button type="submit" class="bg-stone-800 hover:bg-stone-900 text-white px-4 py-2 rounded-xl text-xs font-medium">Simpan</button>
@@ -75,26 +81,27 @@
       </form>
     </div>
 
-    <!-- TAMBAH TETAMU BARU (Sister can add guests easily) -->
+    <!-- TAMBAH TETAMU BARU (AUTOMATIC HYBRID LINK) -->
     <div class="bg-white p-5 rounded-2xl border border-rose-100 shadow-sm">
       <h2 class="text-sm font-bold text-stone-800 mb-3 flex items-center gap-2">
         <span>➕</span> Tambah Tetamu Baru
       </h2>
       <form action="/admin/add-guest" method="POST" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <input type="hidden" name="pw" value="<%= pw %>">
         <input type="text" name="name" placeholder="Nama Tetamu (cth: Pak Su & Keluarga)" required class="border border-stone-200 rounded-xl p-2.5 text-xs">
         <input type="number" name="max_pax" min="1" max="20" value="2" required placeholder="Had Pax" class="border border-stone-200 rounded-xl p-2.5 text-xs">
-        <button type="submit" class="bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-xs font-semibold py-2.5">Jana Jemputan</button>
+        <button type="submit" class="bg-[#ff8fa0] hover:bg-[#ff7a8e] text-white rounded-xl text-xs font-semibold py-2.5 shadow-sm transition">
+          Jana Pautan Jemputan
+        </button>
       </form>
     </div>
 
-    <!-- GUEST LIST TABLE -->
+    <!-- SENARAI TETAMU -->
     <div class="bg-white rounded-2xl border border-rose-100 overflow-hidden shadow-sm">
       <table class="w-full text-left text-xs">
         <thead class="bg-rose-50/70 border-b border-rose-100 text-stone-600 font-semibold uppercase">
           <tr>
             <th class="p-3">Nama Tetamu</th>
-            <th class="p-3">Link Jemputan</th>
+            <th class="p-3">Pautan WhatsApp</th>
             <th class="p-3">Status</th>
             <th class="p-3">Pax</th>
             <th class="p-3">Ucapan</th>
@@ -106,7 +113,12 @@
             <tr class="hover:bg-rose-50/30">
               <td class="p-3 font-semibold text-stone-900"><%= g.name %></td>
               <td class="p-3">
-                <a href="/to/<%= g.slug %>" target="_blank" class="text-rose-600 underline">/to/<%= g.slug %></a>
+                <div class="flex items-center gap-2">
+                  <span class="font-mono text-[11px] text-stone-500 truncate max-w-[130px]">/to/<%= g.slug %></span>
+                  <button onclick="copyGuestLink('<%= protocol %>://<%= host %>/to/<%= g.slug %>', this)" class="bg-rose-100 hover:bg-rose-200 text-rose-800 px-2 py-0.5 rounded-lg text-[10px] font-semibold transition">
+                    Salin Link
+                  </button>
+                </div>
               </td>
               <td class="p-3">
                 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold
@@ -120,7 +132,6 @@
               <td class="p-3 text-stone-500 max-w-xs truncate"><%= g.notes || '-' %></td>
               <td class="p-3 text-right">
                 <form action="/admin/delete-guest" method="POST" onsubmit="return confirm('Padam tetamu ini?')">
-                  <input type="hidden" name="pw" value="<%= pw %>">
                   <input type="hidden" name="id" value="<%= g.id %>">
                   <button type="submit" class="text-rose-500 hover:text-rose-800 text-[11px]">Padam</button>
                 </form>
@@ -132,5 +143,22 @@
     </div>
 
   </div>
+
+  <script>
+    // 1-Click Copy Link
+    function copyGuestLink(fullUrl, btn) {
+      navigator.clipboard.writeText(fullUrl).then(() => {
+        const originalText = btn.textContent;
+        btn.textContent = "Disalin! ✓";
+        btn.classList.replace('bg-rose-100', 'bg-emerald-100');
+        btn.classList.replace('text-rose-800', 'text-emerald-800');
+        setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.replace('bg-emerald-100', 'bg-rose-100');
+          btn.classList.replace('text-emerald-800', 'text-rose-800');
+        }, 2000);
+      });
+    }
+  </script>
 </body>
 </html>
