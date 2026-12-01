@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Walimatulurus Azizul & Lidyana</title>
+  <title>Walimatulurus Lidyana & Azizol</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Great Vibes (Script) & Plus Jakarta Sans -->
+  <!-- Google Fonts: Alex Brush (Script), Cormorant Garamond (Serif), Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
     body { 
@@ -18,94 +18,206 @@
       background-repeat: repeat;
       overflow-x: hidden;
     }
-    .font-script { font-family: 'Great Vibes', cursive; }
+    .font-script { font-family: 'Alex Brush', cursive; }
+    .font-serif { font-family: 'Cormorant Garamond', serif; }
 
-    .slide-from-left {
-      opacity: <%= success ? '1' : '0' %>;
-      transform: <%= success ? 'translate(0,0)' : 'translateX(-45px)' %>;
-      transition: opacity 3s cubic-bezier(0.16, 1, 0.3, 1), transform 3s cubic-bezier(0.16, 1, 0.3, 1);
+    /* Slow-Mo Slide in from Left on Buka Screen */
+    @keyframes slideFromLeftSlow {
+      0% { opacity: 0; transform: translateX(-50px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    .anim-name-slow {
+      animation: slideFromLeftSlow 2.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    .fade-item {
-      opacity: <%= success ? '1' : '0' %>;
-      transform: <%= success ? 'translate(0,0)' : 'translateY(14px)' %>;
-      transition: opacity 2s cubic-bezier(0.16, 1, 0.3, 1), transform 2s cubic-bezier(0.16, 1, 0.3, 1);
+    @keyframes fadeInGentle {
+      0% { opacity: 0; transform: translateY(12px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .anim-fade-delayed {
+      opacity: 0;
+      animation: fadeInGentle 1.8s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
     }
 
-    .active-reveal {
-      opacity: 1 !important;
-      transform: translate(0, 0) !important;
+    /* Sliding Doors to Left & Right */
+    .door-panel-left {
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .door-panel-right {
+      transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+    }
+    .doors-opened .door-panel-left {
+      transform: translateX(-100%);
+    }
+    .doors-opened .door-panel-right {
+      transform: translateX(100%);
     }
   </style>
 </head>
-<body class="text-stone-800 antialiased selection:bg-rose-200">
+<body class="text-stone-800 antialiased selection:bg-rose-200 relative">
 
-  <!-- ==================== 1. INITIAL COVER SCREEN (Bypassed if just submitted) ==================== -->
+  <!-- ==================== FIXED CORNER FLOWERS (STAYS THROUGHOUT) ==================== -->
+  <img src="/images/flower.png" alt="decor" class="fixed top-0 left-0 w-44 sm:w-64 md:w-80 pointer-events-none select-none z-30 opacity-85" />
+  <img src="/images/flower.png" alt="decor" class="fixed bottom-0 right-0 w-44 sm:w-64 md:w-80 pointer-events-none select-none z-30 opacity-85 transform rotate-180" />
+
+
+  <!-- ==================== 1. SLIDING DOORS COVER (BUKA SCREEN) ==================== -->
   <% if (!success) { %>
-  <div id="entrance-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-6 text-center transition-opacity duration-1000 bg-[#ffeeee]/95 backdrop-blur-md">
+  <div id="door-container" class="fixed inset-0 z-50 flex overflow-hidden">
     
-    <img src="/images/flower.png" alt="decor" class="absolute top-0 left-0 w-52 sm:w-72 pointer-events-none select-none filter blur-[5px] opacity-75" />
-    <img src="/images/flower.png" alt="decor" class="absolute bottom-0 right-0 w-52 sm:w-72 pointer-events-none select-none filter blur-[5px] opacity-75 transform rotate-180" />
+    <!-- LEFT DOOR PANEL -->
+    <div class="door-panel-left w-1/2 h-full bg-[#ffeeee] border-r border-rose-200/60 relative flex items-center justify-end overflow-hidden shadow-2xl">
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cream-pixels.png')]"></div>
+    </div>
 
-    <div class="relative z-10 space-y-4 max-w-sm mx-auto">
-      <p class="text-xs uppercase tracking-[0.35em] text-stone-600 font-semibold">Walimatulurus</p>
+    <!-- RIGHT DOOR PANEL -->
+    <div class="door-panel-right w-1/2 h-full bg-[#ffeeee] border-l border-rose-200/60 relative flex items-center justify-start overflow-hidden shadow-2xl">
+      <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cream-pixels.png')]"></div>
+    </div>
+
+    <!-- CENTER FLOATING CONTENT ON BUKA SCREEN -->
+    <div id="door-content" class="absolute inset-0 flex flex-col items-center justify-center p-6 text-center z-20 transition-opacity duration-500">
       
-      <h1 class="font-script text-6xl text-stone-900 leading-tight py-1">
-        Azizul <br/>
-        <span class="text-3xl text-[#ff8fa0] font-sans font-light">&</span> <br/>
-        Lidyana
-      </h1>
-
-      <p class="text-xs tracking-widest text-stone-500 uppercase">Sabtu, 18 Disember 2025</p>
-
-      <div class="pt-6">
-        <button onclick="openInvitation()" class="bg-[#b79366] hover:bg-[#a38055] text-white px-9 py-2.5 rounded-full text-xs uppercase tracking-widest font-semibold shadow-lg shadow-[#b79366]/30 transition transform hover:scale-105 active:scale-95">
-          Buka
-        </button>
+      <p class="text-xs uppercase tracking-[0.35em] text-stone-600 font-semibold mb-2">Walimatulurus</p>
+      
+      <!-- Slow-mo Bride Name First sliding from left -->
+      <div class="anim-name-slow py-1">
+        <h1 class="font-script text-6xl sm:text-7xl text-stone-900 leading-tight">
+          Lidyana <br/>
+          <span class="text-3xl text-[#ff8fa0] font-sans font-light">&</span> <br/>
+          Azizol
+        </h1>
       </div>
+
+      <div class="anim-fade-delayed space-y-4">
+        <p class="text-xs tracking-widest text-stone-600 uppercase font-medium">Sabtu, 19 Disember 2026</p>
+
+        <!-- Hashtags -->
+        <div class="text-[11px] text-[#ff8fa0] font-medium tracking-wide space-x-1">
+          <span>#YanaZizolWedding</span>
+          <span>#TemanCurhatKeTemanSejiwa</span>
+        </div>
+
+        <!-- BUKA BUTTON -->
+        <div class="pt-6">
+          <button onclick="openDoors()" class="bg-[#5c4a3e] hover:bg-[#483a30] text-white px-10 py-3 rounded-full text-xs uppercase tracking-widest font-semibold shadow-xl transition transform hover:scale-105 active:scale-95">
+            Buka Undangan
+          </button>
+        </div>
+      </div>
+
     </div>
   </div>
   <% } %>
 
-  <!-- ==================== 2. MAIN LANDING HERO ==================== -->
-  <section id="hero-section" class="min-h-screen relative flex flex-col items-center justify-center text-center p-6 overflow-hidden">
-    
-    <img src="/images/flower.png" alt="decor" class="absolute top-0 left-0 w-48 sm:w-64 md:w-80 pointer-events-none select-none z-0 opacity-90" />
-    <img src="/images/flower.png" alt="decor" class="absolute bottom-0 right-0 w-48 sm:w-64 md:w-80 pointer-events-none select-none z-0 opacity-90 transform rotate-180" />
 
-    <div class="max-w-md mx-auto z-10 space-y-3">
-      
-      <div id="anim-title" class="fade-item <%= success ? 'active-reveal' : '' %>">
-        <p class="text-xs uppercase tracking-[0.35em] text-stone-600 font-semibold">Walimatulurus</p>
+  <!-- ==================== 2. MAIN INNER INVITATION ==================== -->
+  <main class="min-h-screen py-12 px-4 flex flex-col items-center justify-center space-y-8 max-w-lg mx-auto relative z-10">
+
+    <!-- HERO / PARENTS & FULL NAMES CARD (BRIDE FIRST) -->
+    <div class="w-full bg-white/85 backdrop-blur-md border border-rose-100 rounded-3xl shadow-xl shadow-rose-200/50 p-6 sm:p-10 text-center space-y-6">
+      <p class="text-xs text-stone-500 italic">Assalamualaikum w.b.t. & salam sejahtera</p>
+
+      <!-- Parents -->
+      <div class="space-y-1">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-800">Ahmad Zaki Bin Mohd Yusof</h2>
+        <p class="text-xs text-[#ff8fa0] font-serif">&</p>
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-800">Linda Binti Tadam</h2>
       </div>
 
-      <div id="anim-names" class="slide-from-left py-1 <%= success ? 'active-reveal' : '' %>">
-        <h1 class="font-script text-6xl sm:text-7xl text-stone-900 leading-tight">
-          Azizul <br/>
-          <span class="text-4xl text-[#ff8fa0] font-sans font-light">&</span> <br/>
-          Lidyana
-        </h1>
-      </div>
+      <p class="text-xs text-stone-600 leading-relaxed italic px-2">
+        Dengan penuh kesyukuran ke hadrat Ilahi, kami menjemput Dato' / Datin / Tuan / Puan / Encik / Cik ke majlis perkahwinan anakanda kami
+      </p>
 
-      <div id="anim-date" class="fade-item pt-2 <%= success ? 'active-reveal' : '' %>">
-        <p class="text-xs tracking-widest text-stone-500 font-medium uppercase">Sabtu, 18 Disember 2025</p>
+      <!-- Couple Full Names (Bride First) -->
+      <div class="bg-rose-50/70 border border-rose-200/60 rounded-2xl p-5 space-y-1">
+        <h3 class="font-serif text-xl font-bold text-stone-900">Lidyana Liatasha Binti Ahmad Zaki</h3>
+        <p class="text-xs text-[#b79366] italic font-serif">dengan pasangannya</p>
+        <h3 class="font-serif text-xl font-bold text-stone-900">Mohamad Azizol Bin Robi</h3>
       </div>
-
     </div>
-  </section>
 
-  <!-- ==================== 3. INVITATION CARD & RSVP ==================== -->
-  <section id="content-section" class="min-h-screen py-16 px-4 flex flex-col items-center justify-center">
-    
-    <div class="w-full max-w-lg bg-white/85 backdrop-blur-sm border border-rose-100 rounded-3xl shadow-xl shadow-rose-200/50 p-6 sm:p-10 text-center space-y-8">
-      
-      <div class="space-y-3">
-        <p class="text-sm text-stone-600 leading-relaxed italic">
-          "Dengan penuh kesyukuran ke hadrat Ilahi, kami menjemput untuk meraikan penyatuan janji & ikatan kasih"
-        </p>
+    <!-- MENGHITUNG HARI (COUNTDOWN ARCHES) -->
+    <div class="w-full text-center space-y-4">
+      <h2 class="font-script text-4xl text-stone-800">Menghitung Hari</h2>
+      <div class="grid grid-cols-4 gap-2.5 max-w-sm mx-auto">
+        <div class="bg-white/85 border border-rose-100 rounded-t-full pt-5 pb-3 px-1 shadow-sm">
+          <span id="days" class="font-serif text-2xl font-bold text-stone-800 block">00</span>
+          <span class="text-[9px] uppercase tracking-wider text-stone-500 font-semibold">Hari</span>
+        </div>
+        <div class="bg-white/85 border border-rose-100 rounded-t-full pt-5 pb-3 px-1 shadow-sm">
+          <span id="hours" class="font-serif text-2xl font-bold text-stone-800 block">00</span>
+          <span class="text-[9px] uppercase tracking-wider text-stone-500 font-semibold">Jam</span>
+        </div>
+        <div class="bg-white/85 border border-rose-100 rounded-t-full pt-5 pb-3 px-1 shadow-sm">
+          <span id="minutes" class="font-serif text-2xl font-bold text-stone-800 block">00</span>
+          <span class="text-[9px] uppercase tracking-wider text-stone-500 font-semibold">Minit</span>
+        </div>
+        <div class="bg-white/85 border border-rose-100 rounded-t-full pt-5 pb-3 px-1 shadow-sm">
+          <span id="seconds" class="font-serif text-2xl font-bold text-stone-800 block">00</span>
+          <span class="text-[9px] uppercase tracking-wider text-stone-500 font-semibold">Saat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAKLUMAT MAJLIS (ARCHED CARD) -->
+    <div class="w-full bg-white/85 backdrop-blur-md border border-rose-100 rounded-t-[100px] rounded-b-3xl shadow-xl p-8 text-center space-y-5">
+      <h2 class="font-script text-4xl text-stone-800 pt-2">Maklumat Majlis</h2>
+
+      <div class="space-y-1">
+        <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Tarikh</p>
+        <p class="font-serif text-lg font-bold text-stone-800">Sabtu, 19 Disember 2026</p>
       </div>
 
-      <!-- Personalized Guest Badge -->
+      <div class="space-y-1 border-t border-rose-100 pt-3">
+        <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Masa</p>
+        <p class="font-serif text-base text-stone-700">12:00 PM – 6:00 PM</p>
+      </div>
+
+      <div class="space-y-1 border-t border-rose-100 pt-3">
+        <p class="text-[10px] uppercase tracking-widest text-stone-400 font-bold">Tempat</p>
+        <p class="font-serif text-base font-bold text-stone-800">Dewan Kolam Resort Keningau (Dewan Bawah)</p>
+        <p class="text-xs text-stone-500">Lorong Keningau Ville Phase 3, 89009, Keningau, Sabah</p>
+      </div>
+
+      <!-- Google Maps & Waze Buttons -->
+      <div class="flex justify-center gap-3 pt-2">
+        <a href="https://maps.app.goo.gl/SX6NLi1L8rTwJRVs5?g_st=ac" target="_blank" class="bg-[#5c4a3e] hover:bg-[#483a30] text-white px-5 py-2 rounded-full text-xs font-semibold shadow transition">
+          Google Maps
+        </a>
+        <a href="https://www.waze.com/ms/live-map/directions/kolam-rekreasi-keningau-jalan-luagan?to=place.w.76152886.761266713.6165852" target="_blank" class="bg-white border border-stone-300 text-stone-700 hover:bg-stone-50 px-5 py-2 rounded-full text-xs font-semibold shadow-sm transition">
+          Waze
+        </a>
+      </div>
+    </div>
+
+    <!-- ATURCARA MAJLIS -->
+    <div class="w-full bg-white/85 backdrop-blur-md border border-rose-100 rounded-3xl shadow-xl p-6 sm:p-8 text-center space-y-4">
+      <h2 class="font-script text-4xl text-stone-800">Atur Cara Majlis</h2>
+      
+      <div class="space-y-3 text-xs text-stone-700 text-left pt-2">
+        <div class="flex justify-between items-center border-b border-rose-100 pb-2">
+          <span class="font-bold">12.00 tengah hari</span>
+          <span class="text-stone-600">Ketibaan tetamu</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-rose-100 pb-2">
+          <span class="font-bold">1.00 petang</span>
+          <span class="text-stone-600">Ketibaan pengantin</span>
+        </div>
+        <div class="flex justify-between items-center border-b border-rose-100 pb-2">
+          <span class="font-bold">4.00 petang</span>
+          <span class="text-stone-600 italic font-serif">Acara Petated</span>
+        </div>
+        <div class="flex justify-between items-center pb-1">
+          <span class="font-bold">6.00 petang</span>
+          <span class="text-stone-600">Majlis berakhir</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PERSONALIZED GUEST RSVP CARD ==================== -->
+    <div id="rsvp-section" class="w-full bg-white/85 backdrop-blur-md border border-rose-100 rounded-3xl shadow-xl p-6 sm:p-8 text-center space-y-6">
+      
       <div class="bg-rose-50/80 border border-rose-200/80 rounded-2xl p-5 shadow-inner">
         <p class="text-xs text-[#ff8fa0] font-bold uppercase tracking-wider mb-1">Jemputan Khas Buat:</p>
         <h2 class="text-2xl font-bold text-stone-800"><%= guest.name %></h2>
@@ -114,124 +226,151 @@
         </div>
       </div>
 
-      <!-- Event Details -->
-      <div class="space-y-3 text-stone-700 border-t border-b border-rose-100 py-6">
-        <div class="flex items-center justify-center gap-2 text-sm font-semibold">
-          <svg class="w-4 h-4 text-[#ff8fa0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-          <span>Sabtu, 18 Disember 2025</span>
-        </div>
-        <p class="text-xs text-stone-500">11:00 Pagi – 4:00 Petang</p>
-        
-        <div class="pt-2">
-          <div class="flex items-center justify-center gap-2 text-sm font-semibold">
-            <svg class="w-4 h-4 text-[#ff8fa0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span>Keningau, Sabah</span>
+      <!-- CASE 1: ALREADY SUBMITTED (LOCKED RECEIPT) -->
+      <% if (guest.status !== 'pending') { %>
+        <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-5 text-center space-y-3">
+          <div class="w-12 h-12 <%= guest.status === 'attending' ? 'bg-emerald-100 text-emerald-600' : 'bg-stone-200 text-stone-600' %> rounded-full flex items-center justify-center mx-auto text-xl font-bold shadow-inner">
+            <%= guest.status === 'attending' ? '✓' : '✕' %>
           </div>
-        </div>
-      </div>
-
-      <!-- ==================== RSVP SECTION ==================== -->
-      <div id="rsvp-section" class="text-left space-y-4">
-        
-        <!-- CASE 1: ALREADY SUBMITTED (LOCKED RECEIPT) -->
-        <% if (guest.status !== 'pending') { %>
-          <div class="bg-rose-50/60 border border-rose-200/80 rounded-2xl p-6 text-center space-y-4">
-            
-            <div class="w-12 h-12 <%= guest.status === 'attending' ? 'bg-emerald-100 text-emerald-600' : 'bg-stone-200 text-stone-600' %> rounded-full flex items-center justify-center mx-auto text-xl font-bold shadow-inner">
-              <%= guest.status === 'attending' ? '✓' : '✕' %>
+          <h3 class="font-bold text-stone-900 text-sm">Pengesahan Telah Direkodkan</h3>
+          <div class="bg-white rounded-xl p-3.5 text-xs space-y-2 text-left border border-rose-100">
+            <div class="flex justify-between items-center border-b border-stone-100 pb-1.5">
+              <span class="text-stone-500">Status:</span> 
+              <span class="font-bold <%= guest.status === 'attending' ? 'text-emerald-700' : 'text-stone-600' %>">
+                <%= guest.status === 'attending' ? 'Hadir' : 'Tidak Hadir' %>
+              </span>
             </div>
-
-            <div>
-              <h3 class="font-bold text-stone-900 text-base">Pengesahan Kehadiran Diterima</h3>
-              <p class="text-xs text-stone-500 mt-0.5">Terima kasih atas maklum balas anda, <%= guest.name %>.</p>
-            </div>
-
-            <!-- Receipt Card -->
-            <div class="bg-white border border-rose-100 rounded-xl p-4 text-xs space-y-2 text-left shadow-sm">
-              <div class="flex justify-between items-center border-b border-stone-100 pb-2">
-                <span class="text-stone-500">Status Kehadiran:</span>
-                <span class="font-bold <%= guest.status === 'attending' ? 'text-emerald-700' : 'text-stone-600' %>">
-                  <%= guest.status === 'attending' ? 'Hadir' : 'Tidak Hadir' %>
-                </span>
-              </div>
-              
-              <% if (guest.status === 'attending') { %>
-              <div class="flex justify-between items-center border-b border-stone-100 pb-2">
-                <span class="text-stone-500">Jumlah Disahkan:</span>
+            <% if (guest.status === 'attending') { %>
+              <div class="flex justify-between items-center border-b border-stone-100 pb-1.5">
+                <span class="text-stone-500">Jumlah Disahkan:</span> 
                 <span class="font-bold text-stone-800"><%= guest.attending_pax %> Orang</span>
               </div>
-              <% } %>
-
-              <% if (guest.notes) { %>
-              <div class="pt-1">
-                <span class="text-stone-500 block mb-1">Titipan Ucapan & Doa:</span>
-                <p class="text-stone-700 italic bg-stone-50 p-2.5 rounded-lg border border-stone-100">
-                  "<%= guest.notes %>"
-                </p>
+            <% } %>
+            <% if (guest.notes) { %>
+              <div>
+                <span class="text-stone-500 block mb-1">Ucapan & Doa:</span> 
+                <p class="text-stone-700 italic bg-stone-50 p-2 rounded-lg border border-stone-100">"<%= guest.notes %>"</p>
               </div>
+            <% } %>
+          </div>
+          <p class="text-[11px] text-stone-400 italic">*Maklum balas ini dikunci & tidak boleh diubah semula.</p>
+        </div>
+
+      <!-- CASE 2: RSVP CLOSED BY ADMIN -->
+      <% } else if (!settings.rsvp_active) { %>
+        <div class="bg-stone-100 text-stone-500 p-4 rounded-xl text-center text-xs">
+          RSVP telah ditutup oleh pihak tuan rumah.
+        </div>
+
+      <!-- CASE 3: EDITABLE FORM -->
+      <% } else { %>
+        <form action="/rsvp" method="POST" class="space-y-4 text-left">
+          <input type="hidden" name="slug" value="<%= guest.slug %>">
+          
+          <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Adakah anda akan hadir?</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="border border-stone-200 rounded-xl p-3 text-center cursor-pointer has-[:checked]:border-[#ff8fa0] has-[:checked]:bg-[#ff8fa0] has-[:checked]:text-white transition">
+              <input type="radio" name="attendance" value="yes" class="sr-only" checked onchange="togglePax(true)">
+              <span class="text-xs font-semibold">Ya, hadir</span>
+            </label>
+            <label class="border border-stone-200 rounded-xl p-3 text-center cursor-pointer has-[:checked]:border-[#ff8fa0] has-[:checked]:bg-[#ff8fa0] has-[:checked]:text-white transition">
+              <input type="radio" name="attendance" value="no" class="sr-only" onchange="togglePax(false)">
+              <span class="text-xs font-semibold">Maaf, tidak hadir</span>
+            </label>
+          </div>
+
+          <div id="pax-group">
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 mt-2">Bilangan Kehadiran</label>
+            <select name="pax" class="w-full border border-stone-200 rounded-xl p-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8fa0]">
+              <% for(let i = 1; i <= guest.max_pax; i++) { %>
+                <option value="<%= i %>" <%= guest.max_pax === i ? 'selected' : '' %>><%= i %> Orang</option>
               <% } %>
-            </div>
-
-            <p class="text-[11px] text-stone-400 italic">
-              *Maklum balas ini telah direkodkan dan dikunci.
-            </p>
+            </select>
           </div>
 
-        <!-- CASE 2: RSVP CLOSED BY ADMIN -->
-        <% } else if (!settings.rsvp_active) { %>
-          <div class="bg-stone-100 text-stone-500 p-4 rounded-xl text-center text-xs">
-            RSVP telah ditutup oleh pihak tuan rumah.
+          <div>
+            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 mt-2">Titipan Doa & Ucapan</label>
+            <textarea name="notes" rows="2" placeholder="Tulis ucapan anda di sini..." class="w-full border border-stone-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff8fa0]"></textarea>
           </div>
 
-        <!-- CASE 3: NOT SUBMITTED YET (SHOW FORM) -->
-        <% } else { %>
-          <form action="/rsvp" method="POST" class="space-y-4">
-            <input type="hidden" name="slug" value="<%= guest.slug %>">
+          <button type="submit" class="w-full bg-[#ff8fa0] hover:bg-[#ff7a8e] text-white font-medium py-3 rounded-xl text-sm transition shadow-md shadow-pink-200">
+            Hantar Pengesahan
+          </button>
+        </form>
 
-            <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider">Adakah anda akan hadir?</label>
-            <div class="grid grid-cols-2 gap-3">
-              <label class="border border-stone-200 rounded-xl p-3 text-center cursor-pointer has-[:checked]:border-[#ff8fa0] has-[:checked]:bg-[#ff8fa0] has-[:checked]:text-white transition">
-                <input type="radio" name="attendance" value="yes" class="sr-only" checked onchange="togglePax(true)">
-                <span class="text-xs sm:text-sm font-semibold">Ya, hadir</span>
-              </label>
-              <label class="border border-stone-200 rounded-xl p-3 text-center cursor-pointer has-[:checked]:border-[#ff8fa0] has-[:checked]:bg-[#ff8fa0] has-[:checked]:text-white transition">
-                <input type="radio" name="attendance" value="no" class="sr-only" onchange="togglePax(false)">
-                <span class="text-xs sm:text-sm font-semibold">Maaf, tidak hadir</span>
-              </label>
-            </div>
+        <!-- Final RSVP Date Notice -->
+        <p class="text-[11px] text-center text-stone-400 pt-2">
+          Tarikh Akhir RSVP: <span class="font-medium text-stone-600"><%= settings.formatted_deadline %></span>
+        </p>
+      <% } %>
+    </div>
 
-            <div id="pax-group">
-              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 mt-2">Bilangan Kehadiran</label>
-              <select name="pax" class="w-full border border-stone-200 rounded-xl p-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#ff8fa0]">
-                <% for(let i = 1; i <= guest.max_pax; i++) { %>
-                  <option value="<%= i %>" <%= guest.max_pax === i ? 'selected' : '' %>>
-                    <%= i %> Orang
-                  </option>
-                <% } %>
-              </select>
-            </div>
+    <!-- UNTUK DIHUBUNGI (CONTACT PILLS) -->
+    <div class="w-full text-center space-y-4">
+      <h2 class="font-script text-4xl text-stone-800">Untuk Dihubungi</h2>
 
-            <div>
-              <label class="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1 mt-2">Titipan Doa & Ucapan</label>
-              <textarea name="notes" rows="2" placeholder="Tulis ucapan anda di sini..." class="w-full border border-stone-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#ff8fa0]"></textarea>
-            </div>
+      <div class="space-y-3">
+        <!-- Lilyana -->
+        <div class="bg-white/85 border border-rose-100 rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
+          <span class="text-sm font-semibold text-stone-800">Lilyana</span>
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/60138969848" target="_blank" class="w-9 h-9 bg-rose-50 text-stone-700 rounded-full flex items-center justify-center text-xs hover:bg-rose-100 transition">💬</a>
+            <a href="tel:0138969848" class="w-9 h-9 bg-[#5c4a3e] text-white rounded-full flex items-center justify-center text-xs hover:bg-[#483a30] transition">📞</a>
+          </div>
+        </div>
 
-            <button type="submit" class="w-full bg-[#ff8fa0] hover:bg-[#ff7a8e] text-white font-medium py-3 rounded-xl text-sm transition shadow-md shadow-pink-200">
-              Hantar Pengesahan
-            </button>
-          </form>
+        <!-- Lidyana -->
+        <div class="bg-white/85 border border-rose-100 rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
+          <span class="text-sm font-semibold text-stone-800">Lidyana</span>
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/60135521597" target="_blank" class="w-9 h-9 bg-rose-50 text-stone-700 rounded-full flex items-center justify-center text-xs hover:bg-rose-100 transition">💬</a>
+            <a href="tel:0135521597" class="w-9 h-9 bg-[#5c4a3e] text-white rounded-full flex items-center justify-center text-xs hover:bg-[#483a30] transition">📞</a>
+          </div>
+        </div>
 
-          <p class="text-[11px] text-center text-stone-400 pt-2">
-            Tarikh Akhir RSVP: <span class="font-medium text-stone-600"><%= settings.formatted_deadline %></span>
-          </p>
-        <% } %>
-
+        <!-- Linda -->
+        <div class="bg-white/85 border border-rose-100 rounded-full px-5 py-2.5 flex items-center justify-between shadow-sm">
+          <span class="text-sm font-semibold text-stone-800">Linda</span>
+          <div class="flex items-center gap-2">
+            <a href="https://wa.me/60168069153" target="_blank" class="w-9 h-9 bg-rose-50 text-stone-700 rounded-full flex items-center justify-center text-xs hover:bg-rose-100 transition">💬</a>
+            <a href="tel:0168069153" class="w-9 h-9 bg-[#5c4a3e] text-white rounded-full flex items-center justify-center text-xs hover:bg-[#483a30] transition">📞</a>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <!-- ==================== FLOATING MUSIC CONTROLLER ==================== -->
-  <div id="music-controller" class="fixed bottom-4 inset-x-0 mx-auto w-fit z-[60] transition-all duration-700 opacity-0 pointer-events-none">
+    <!-- SALAM KAUT (PANTUN + QR) -->
+    <div class="w-full bg-white/85 backdrop-blur-md border border-rose-100 rounded-3xl shadow-xl p-6 sm:p-8 text-center space-y-4">
+      <h2 class="font-script text-4xl text-stone-800">Salam Kaut</h2>
+
+      <div class="text-xs text-stone-600 italic leading-relaxed font-serif bg-rose-50/50 p-4 rounded-2xl border border-rose-100">
+        <p>Bunga kemboja di dalam taman,</p>
+        <p>Disusun indah buat hiasan;</p>
+        <p>Jika berhasrat memberi ingatan,</p>
+        <p>Kod QR tersedia sebagai kemudahan.</p>
+      </div>
+
+      <!-- QR Card -->
+      <div class="pt-2 flex flex-col items-center">
+        <div class="bg-white p-4 border border-rose-200 rounded-2xl shadow-md w-48 h-48 flex items-center justify-center">
+          <img src="/images/qr.png" onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=DuitNow+Salam+Kaut+Lidyana+Azizol'" alt="DuitNow QR" class="w-full h-full object-contain" />
+        </div>
+        <p class="text-[11px] text-stone-400 mt-2 font-medium tracking-wider uppercase">DuitNow / QR Pay</p>
+      </div>
+    </div>
+
+    <!-- FOOTER WITH HASHTAGS -->
+    <footer class="pt-6 pb-12 text-center space-y-2">
+      <p class="text-xs font-semibold text-[#ff8fa0] tracking-wide">
+        #YanaZizolWedding &bull; #TemanCurhatKeTemanSejiwa
+      </p>
+      <p class="text-[10px] text-stone-400">Terima kasih atas doa & kehadiran anda sekeluarga.</p>
+    </footer>
+
+  </main>
+
+  <!-- FLOATING MUSIC CONTROLLER -->
+  <div id="music-controller" class="fixed bottom-4 inset-x-0 mx-auto w-fit z-40 transition-all duration-700 opacity-0 pointer-events-none">
     <button onclick="toggleAudio()" class="bg-[#2d251e]/85 hover:bg-[#2d251e] backdrop-blur-md text-[#f5ebd9] px-4 py-2 rounded-full text-xs font-medium flex items-center gap-2.5 shadow-xl border border-white/10 transition transform active:scale-95">
       <span class="text-sm">🎵</span>
       <span class="tracking-wide">Lagu Latar</span>
@@ -241,7 +380,7 @@
 
   <audio id="bg-audio" loop preload="auto" src="/music.mp3"></audio>
 
-  <!-- ==================== JAVASCRIPT ==================== -->
+  <!-- JAVASCRIPT LOGIC -->
   <script>
     const audio = document.getElementById('bg-audio');
     const musicStatus = document.getElementById('music-status');
@@ -250,38 +389,44 @@
     let autoScrollActive = false;
     let scrollAnimationId = null;
 
-    function openInvitation() {
-      const cover = document.getElementById('entrance-cover');
-      if (cover) cover.classList.add('opacity-0', 'pointer-events-none');
+    // 1. Sliding Doors Opening Trigger
+    function openDoors() {
+      document.getElementById('door-content').classList.add('opacity-0', 'pointer-events-none');
+      document.getElementById('door-container').classList.add('doors-opened');
 
-      musicController.classList.remove('opacity-0', 'pointer-events-none');
+      // Start music
       audio.play().then(() => {
         isPlaying = true;
         musicStatus.textContent = '⏸ Jeda';
       }).catch(err => {
         console.log("Audio waiting for user click:", err);
-        isPlaying = false;
-        musicStatus.textContent = '▶ Main';
       });
+      musicController.classList.remove('opacity-0', 'pointer-events-none');
 
-      setTimeout(() => { document.getElementById('anim-names').classList.add('active-reveal'); }, 800);
-      setTimeout(() => { document.getElementById('anim-title').classList.add('active-reveal'); }, 3500);
-      setTimeout(() => { document.getElementById('anim-date').classList.add('active-reveal'); }, 5800);
-      setTimeout(() => { startSlowScroll(); }, 10000);
+      // Remove door container after opening animation finishes
+      setTimeout(() => {
+        const dc = document.getElementById('door-container');
+        if (dc) dc.remove();
+        
+        // Start Slow Auto-Scroll after doors open (~1.5s delay)
+        startSlowScroll();
+      }, 1500);
     }
 
+    // 2. Slow Auto-Scroll with Virtual Accumulator
     function startSlowScroll() {
       autoScrollActive = true;
       let currentY = window.pageYOffset || document.documentElement.scrollTop;
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
 
+      // Allow user cancellation
       window.addEventListener('wheel', cancelAutoScroll, { passive: true });
       window.addEventListener('touchmove', cancelAutoScroll, { passive: true });
       window.addEventListener('keydown', cancelAutoScroll, { passive: true });
 
       function step() {
         if (!autoScrollActive) return;
-        currentY += 0.8;
+        currentY += 0.8; // Smooth gentle gliding speed
         window.scrollTo(0, Math.floor(currentY));
 
         if (currentY < maxScroll) {
@@ -300,6 +445,29 @@
       }
     }
 
+    // 3. Countdown Timer (19 Dec 2026, 12:00 PM)
+    const targetDate = new Date("2026-12-19T12:00:00+08:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = targetDate - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('days').textContent = String(days).padStart(2, '0');
+        document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+      }
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // 4. Audio Toggle
     function toggleAudio() {
       if (isPlaying) {
         audio.pause();
